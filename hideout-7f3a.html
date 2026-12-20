@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Classified</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&family=Nunito:wght@700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #BFCFDE;
+      color: #2D120D;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      text-align: center;
+      overflow-x: hidden;
+    }
+    .satin {
+      position: fixed; inset: 0; z-index: 0;
+      background:
+        radial-gradient(120% 60% at 20% 10%, rgba(255,255,255,.75), transparent 55%),
+        radial-gradient(100% 50% at 90% 40%, rgba(255,248,230,.7), transparent 60%),
+        linear-gradient(160deg, #BFCFDE, #9DB3C9 50%, #BFCFDE);
+      background-size: 200% 200%;
+      animation: satin 16s ease-in-out infinite;
+    }
+    @keyframes satin { 0%,100% { background-position: 0% 0%; } 50% { background-position: 100% 100%; } }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    @keyframes blink { 0%,92%,100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+    @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    @keyframes glow {
+      0%,100% { text-shadow: 0 0 6px rgba(255,248,230,.2); }
+      50%     { text-shadow: 0 0 22px rgba(255,248,230,.7); }
+    }
+
+    .ticker {
+      position: relative; z-index: 3; background: #0B0B0B; color: #FFF8E6;
+      overflow: hidden; white-space: nowrap; font-size: .68em; letter-spacing: .28em; padding: 9px 0;
+    }
+    .ticker div { display: inline-block; animation: marquee 22s linear infinite; }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    #app { position: relative; z-index: 2; padding: 0 20px 40px; }
+
+    .frame {
+      width: 130px; height: 130px; margin: 18px auto 16px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 25%, #fff, #DDE7F0 55%, #BFCFDE);
+      border: 4px solid #FFF8E6;
+      box-shadow: 0 12px 24px rgba(45,18,13,.25), inset 0 3px 6px #fff;
+      display: grid; place-items: center;
+    }
+    .bear { width: 92px; animation: float 3.5s ease-in-out infinite; filter: drop-shadow(0 6px 5px rgba(45,18,13,.25)); }
+    .blinkeye { transform-box: fill-box; transform-origin: center; animation: blink 4s infinite; }
+
+    .tile {
+      position: relative; max-width: 330px; margin: 0 auto 18px; padding: 20px 20px 18px;
+      border-radius: 24px; text-align: left; overflow: hidden;
+      box-shadow: 0 12px 24px rgba(45,18,13,.22), inset 0 2px 4px rgba(255,255,255,.5);
+      animation: fadeUp .7s ease both;
+    }
+    .tile::after {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 48%;
+      background: linear-gradient(rgba(255,255,255,.28), rgba(255,255,255,0));
+      border-radius: 24px 24px 60% 60% / 24px 24px 30% 30%; pointer-events: none;
+    }
+    .tile.red   { background: linear-gradient(160deg, #B00A04, #940400 50%, #6B0300); color: #FFF8E6; }
+    .tile.cream { background: linear-gradient(160deg, #FFFFFF, #FFF8E6 55%, #F1E4C8); color: #2D120D; }
+    .t-title { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 700; font-size: 1.8em; line-height: 1.15; }
+    .t-line { height: 1px; background: currentColor; opacity: .35; margin: 10px 0 12px; }
+    .t-label { font-size: .68em; letter-spacing: .25em; text-transform: uppercase; opacity: .85; }
+    .t-body { line-height: 1.45; }
+    .big {
+      font-family: 'Playfair Display', serif; font-style: italic; font-weight: 700;
+      font-size: 5.4em; line-height: 1; letter-spacing: .04em; text-align: center;
+      margin: 6px 0 10px; animation: glow 2.5s ease-in-out infinite;
+    }
+
+    .btn {
+      position: relative; overflow: hidden;
+      background: linear-gradient(#C2150D, #940400 55%, #6E0300);
+      color: #FFF8E6; border: none; border-radius: 26px; padding: 15px 34px;
+      font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 1.05em;
+      box-shadow: 0 10px 18px rgba(148,4,0,.4), inset 0 2px 3px rgba(255,255,255,.45);
+    }
+    .btn::before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 50%;
+      background: linear-gradient(rgba(255,255,255,.35), rgba(255,255,255,0));
+    }
+    .btn.small { padding: 10px 22px; font-size: .95em; margin-top: 12px; }
+    .btn:active { transform: scale(.96); }
+
+    /* ===== THE HIDEOUT ===== */
+    .scene {
+      position: relative; width: 100%; max-width: 340px; height: 440px;
+      margin: 0 auto 12px; border-radius: 24px; overflow: hidden;
+      touch-action: none; background: #0B0B0B;
+      box-shadow: 0 14px 28px rgba(45,18,13,.3);
+      --x: 170px; --y: 240px;
+    }
+    .world { position: absolute; inset: 0; background: linear-gradient(#F6E7C6, #EBD9AE 70%); }
+    .floor {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 90px; background-color: #9DB3C9;
+      background-image: radial-gradient(#fff 1px, transparent 1.5px), radial-gradient(#2D120D 1px, transparent 1.5px);
+      background-size: 14px 14px, 23px 23px;
+    }
+    .bulb {
+      position: absolute; top: 10px; right: 30px; width: 16px; height: 16px; border-radius: 50%;
+      background: #fff; box-shadow: 0 0 18px 8px rgba(255,240,200,.9);
+    }
+    /* left: the tall plywood partition and the hidden nook behind it */
+    .panel {
+      position: absolute; left: 0; top: 50px; width: 120px; height: 350px;
+      background: linear-gradient(90deg, #6B3A22, #8F5636 55%, #7A4A2B);
+      border-right: 4px solid #2D120D; box-shadow: 6px 0 14px rgba(0,0,0,.3);
+    }
+    .note { position: absolute; left: 50px; top: 110px; width: 34px; height: 42px; background: #FFF8E6; transform: rotate(-4deg); border-radius: 2px; }
+    .nook {
+      position: absolute; left: 124px; top: 140px; width: 44px; height: 262px;
+      background: linear-gradient(90deg, #120806, #2D120D);
+      border: 3px solid #6B3A22; border-radius: 6px 6px 0 0; cursor: pointer;
+    }
+    .nook::after { content: "?"; position: absolute; top: 100px; left: 0; right: 0; text-align: center; color: #FFF8E6; opacity: .35; font-size: 20px; }
+    /* right: the walkway and the door at the end */
+    .walk {
+      position: absolute; right: 0; top: 150px; width: 150px; height: 260px;
+      background: linear-gradient(90deg, #D9C294, #E9D7B0); box-shadow: inset 8px 0 14px rgba(0,0,0,.25);
+    }
+    .inner {
+      position: absolute; right: 30px; top: 178px; width: 84px; height: 232px; z-index: 1;
+      background: radial-gradient(circle at 50% 70%, #3A2A1A, #0B0B0B);
+      border-radius: 4px 4px 0 0; display: grid; place-items: center;
+    }
+    .key { display: none; font-size: 40px; cursor: pointer; animation: bob 1.6s ease-in-out infinite; filter: drop-shadow(0 0 10px #F4C95D); }
+    .inner.lit .key { display: block; }
+    .door {
+      position: absolute; right: 30px; top: 178px; width: 84px; height: 232px; z-index: 2;
+      background: linear-gradient(160deg, #B00A04, #940400 50%, #6B0300);
+      border-radius: 4px 4px 0 0; cursor: pointer;
+      box-shadow: inset 0 2px 4px rgba(255,255,255,.35);
+      transform-origin: left center; transition: transform 1s ease;
+    }
+    .door::after { content: ""; position: absolute; right: 10px; top: 116px; width: 9px; height: 9px; border-radius: 50%; background: #F4C95D; }
+    .door.open { transform: perspective(400px) rotateY(-75deg); pointer-events: none; }
+
+    /* the darkness and the flashlight */
+    .dark {
+      position: absolute; inset: 0; z-index: 4; pointer-events: none;
+      background: radial-gradient(circle at var(--x) var(--y), rgba(0,0,0,0) 0, rgba(0,0,0,0) 38px, rgba(11,11,11,.97) 100px);
+    }
+    .glow {
+      position: absolute; inset: 0; z-index: 3; pointer-events: none; mix-blend-mode: screen;
+      background: radial-gradient(circle at var(--x) var(--y), rgba(255,235,170,.30), transparent 90px);
+    }
+    .dark.flicker { animation: flicker 1.2s steps(1) forwards; }
+    @keyframes flicker { 0% { opacity: 1; } 15% { opacity: .2; } 30% { opacity: 1; } 45% { opacity: .1; } 60% { opacity: .8; } 80% { opacity: 0; } 100% { opacity: 0; } }
+    .dark.off { display: none; }
+
+    .pop { position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 6; display: none; margin: 0; max-width: none; }
+    .pop.show { display: block; }
+    .hint { min-height: 1.4em; margin-bottom: 14px; }
+
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+</head>
+<body>
+  <div class="satin"></div>
+
+  <div class="ticker">
+    <div>
+      CLASSIFIED ✦ CHALLENGE TWO ✦ INTRUDER DETECTED ✦ LIGHTS OUT ✦ CLASSIFIED ✦ CHALLENGE TWO ✦ INTRUDER DETECTED ✦ LIGHTS OUT ✦&nbsp;
+      CLASSIFIED ✦ CHALLENGE TWO ✦ INTRUDER DETECTED ✦ LIGHTS OUT ✦ CLASSIFIED ✦ CHALLENGE TWO ✦ INTRUDER DETECTED ✦ LIGHTS OUT ✦&nbsp;
+    </div>
+  </div>
+
+  <div id="app">
+
+    <!-- Bailey -->
+    <div class="frame">
+      <svg class="bear" viewBox="0 0 200 210" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="fur" cx="40%" cy="30%" r="80%">
+            <stop offset="0%" stop-color="#B57A4C"/>
+            <stop offset="100%" stop-color="#7A4A2B"/>
+          </radialGradient>
+        </defs>
+        <circle cx="48" cy="52" r="28" fill="url(#fur)"/>
+        <circle cx="48" cy="52" r="14" fill="#E3B48C"/>
+        <circle cx="152" cy="52" r="28" fill="url(#fur)"/>
+        <circle cx="152" cy="52" r="14" fill="#E3B48C"/>
+        <ellipse cx="100" cy="105" rx="72" ry="64" fill="url(#fur)"/>
+        <ellipse cx="75" cy="70" rx="28" ry="14" fill="#fff" opacity=".18"/>
+        <ellipse cx="100" cy="127" rx="30" ry="24" fill="#EBC9A5"/>
+        <ellipse cx="100" cy="117" rx="10" ry="7" fill="#2D120D"/>
+        <path d="M100 124 V132 M100 132 Q92 140 84 134 M100 132 Q108 140 116 134" stroke="#2D120D" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <g class="blinkeye"><circle cx="72" cy="98" r="8" fill="#2D120D"/><circle cx="69.5" cy="95" r="2.8" fill="#fff"/></g>
+        <g class="blinkeye"><circle cx="128" cy="98" r="8" fill="#2D120D"/><circle cx="125.5" cy="95" r="2.8" fill="#fff"/></g>
+        <ellipse cx="55" cy="122" rx="11" ry="7" fill="#E58A8A" opacity=".55"/>
+        <ellipse cx="145" cy="122" rx="11" ry="7" fill="#E58A8A" opacity=".55"/>
+        <path d="M42 158 Q100 192 158 158 L164 180 Q100 214 36 180 Z" fill="#940400"/>
+      </svg>
+    </div>
+
+    <!-- INTRO -->
+    <div id="intro">
+      <div class="tile cream">
+        <div class="t-label">Challenge two</div>
+        <div class="t-line"></div>
+        <div class="t-title">Lights out. 🔦</div>
+        <div class="t-body" style="margin-top:10px;">⚠ Intruder detected in Corridor B. It’s dark in here, so find the light. Then find our spot. You know the one. 😏</div>
+      </div>
+      <button class="btn" onclick="startGame()">Flashlight on 🔦</button>
+    </div>
+
+    <!-- THE GAME -->
+    <div id="game" style="display:none;">
+      <div class="scene" id="scene">
+        <div class="world">
+          <div class="floor"></div>
+          <div class="bulb"></div>
+          <div class="panel"><div class="note"></div></div>
+          <div class="nook" onclick="nookClick()"></div>
+          <div class="walk"></div>
+          <div class="inner" id="inner"><span class="key" onclick="takeKey()">🗝️</span></div>
+          <div class="door" id="door" onclick="openDoor()"></div>
+        </div>
+        <div class="glow" id="glow"></div>
+        <div class="dark" id="dark"></div>
+
+        <div class="tile cream pop" id="pop">
+          <div class="t-body">A mop. A bucket. Zero romance. Wrong spot. Bailey is judging you. 🐻</div>
+          <button class="btn small" onclick="closePop()">Back to the dark</button>
+        </div>
+      </div>
+      <div class="hint" id="hint">❄️ Cold… psst, go right 😏</div>
+
+      <!-- shown after he finds the key -->
+      <div id="win" style="display:none;">
+        <div class="tile red">
+          <div class="t-label">Challenge two · cleared</div>
+          <div class="t-line"></div>
+          <div class="t-title">Remember this spot? 😏</div>
+          <div class="t-body" style="margin-top:10px;">You know exactly what happened here. Here’s your next code:</div>
+          <div class="big" id="codeNum">??</div>
+          <div class="t-body">Great! Remember it. 🔐</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- code: 99. Nice try, answer the questions. 🐻 -->
+
+  <script>
+    console.log('%cNice try. Find the key. 🐻', 'font-size:18px;color:#940400;font-weight:bold;');
+
+    const scene = document.getElementById('scene');
+    const hint  = document.getElementById('hint');
+    const door  = document.getElementById('door');
+    const inner = document.getElementById('inner');
+    const dark  = document.getElementById('dark');
+    const pop   = document.getElementById('pop');
+    let opened = false;
+    let done = false;
+
+    function startGame() {
+      document.getElementById('intro').style.display = 'none';
+      document.getElementById('game').style.display = 'block';
+    }
+
+    // the flashlight follows his finger
+    function moveLight(e) {
+      const r = scene.getBoundingClientRect();
+      const x = e.clientX - r.left;
+      const y = e.clientY - r.top;
+      scene.style.setProperty('--x', x + 'px');
+      scene.style.setProperty('--y', y + 'px');
+      updateHint(x, y);
+    }
+    scene.addEventListener('pointerdown', moveLight);
+    scene.addEventListener('pointermove', moveLight);
+
+    // warmer / colder
+    function updateHint(x, y) {
+      if (opened) return;
+      const r = scene.getBoundingClientRect();
+      const b = inner.getBoundingClientRect();
+      const dx = x - (b.left + b.width / 2 - r.left);
+      const dy = y - (b.top + b.height / 2 - r.top);
+      const d = Math.sqrt(dx * dx + dy * dy);
+      if (d < 90)       hint.textContent = '🔥 Hot! Hot! Hot!';
+      else if (d < 170) hint.textContent = '🌡️ Warm… keep going';
+      else              hint.textContent = '❄️ Cold… psst, go right 😏';
+    }
+
+    function nookClick() { pop.classList.add('show'); }
+    function closePop()  { pop.classList.remove('show'); }
+
+    function openDoor() {
+      if (opened) return;
+      opened = true;
+      door.classList.add('open');
+      inner.classList.add('lit');
+      hint.textContent = '👀 Something’s glowing in there…';
+    }
+
+    function takeKey() {
+      if (done) return;
+      done = true;
+      dark.classList.add('flicker');
+      setTimeout(() => {
+        dark.classList.add('off');
+        document.getElementById('glow').style.display = 'none';
+        hint.textContent = '💡 Lights on!';
+        const win = document.getElementById('win');
+        win.style.display = 'block';
+        win.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        // Nice try 😏 Find the key.
+        decrypt(document.getElementById('codeNum'), atob('MTA='));
+      }, 1300);
+    }
+
+    // the code "decrypts" on screen
+    function decrypt(el, finalText) {
+      const chars = '01#$%&@*?ABCDEF';
+      let n = 0;
+      const timer = setInterval(() => {
+        n++;
+        let out = '';
+        for (let k = 0; k < finalText.length; k++) {
+          out += (n > 12 + k * 8) ? finalText[k] : chars[Math.floor(Math.random() * chars.length)];
+        }
+        el.textContent = out;
+        if (n > 12 + finalText.length * 8) {
+          clearInterval(timer);
+          el.textContent = finalText;
+        }
+      }, 60);
+    }
+  </script>
+</body>
+</html>

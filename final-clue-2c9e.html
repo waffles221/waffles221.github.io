@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Classified</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&family=Nunito:wght@700&display=swap" rel="stylesheet">
+
+  <style>
+    /* PALETTE: Whispy Blue #BFCFDE, Sangria #940400, Cosmic Latte #FFF8E6,
+       Coffee Bean #2D120D, Deep Black #0B0B0B */
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #BFCFDE;
+      color: #2D120D;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    .satin {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(120% 60% at 20% 10%, rgba(255,255,255,.75), transparent 55%),
+        radial-gradient(100% 50% at 90% 40%, rgba(255,248,230,.7), transparent 60%),
+        radial-gradient(120% 70% at 30% 95%, rgba(255,255,255,.6), transparent 55%),
+        linear-gradient(160deg, #BFCFDE, #9DB3C9 50%, #BFCFDE);
+      background-size: 200% 200%;
+      animation: satin 16s ease-in-out infinite;
+    }
+    @keyframes satin {
+      0%, 100% { background-position: 0% 0%; }
+      50%      { background-position: 100% 100%; }
+    }
+
+    #app { position: relative; z-index: 2; padding: 0 20px 40px; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25%      { transform: translateX(-8px); }
+      75%      { transform: translateX(8px); }
+    }
+
+    .ticker {
+      position: relative;
+      z-index: 3;
+      background: #0B0B0B;
+      color: #FFF8E6;
+      overflow: hidden;
+      white-space: nowrap;
+      font-size: .68em;
+      letter-spacing: .28em;
+      padding: 9px 0;
+    }
+    .ticker div {
+      display: inline-block;
+      animation: marquee 22s linear infinite;
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    .mast {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 700;

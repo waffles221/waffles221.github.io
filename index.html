@@ -3,7 +3,6 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
   <title>Classified</title>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&family=Nunito:wght@700&display=swap" rel="stylesheet">
 
@@ -205,15 +204,14 @@
     .btn {
       position: relative;
       overflow: hidden;
-      margin: 0 4px 10px;
       background: linear-gradient(#C2150D, #940400 55%, #6E0300);
       color: #FFF8E6;
       border: none;
       border-radius: 26px;
-      padding: 14px 28px;
+      padding: 15px 34px;
       font-family: 'Nunito', sans-serif;
       font-weight: 700;
-      font-size: 1.02em;
+      font-size: 1.05em;
       box-shadow: 0 10px 18px rgba(148, 4, 0, .4), inset 0 2px 3px rgba(255, 255, 255, .45);
     }
     .btn::before {
@@ -235,13 +233,6 @@
       0%, 60% { left: -60%; }
       100%    { left: 130%; }
     }
-    .btn.ghost {
-      background: linear-gradient(160deg, #FFFFFF, #FFF8E6);
-      color: #940400;
-      border: 2px solid #940400;
-      box-shadow: 0 6px 12px rgba(45, 18, 13, .18), inset 0 2px 3px #fff;
-    }
-    .btn.ghost::before, .btn.ghost::after { display: none; }
     .btn:active, .opt:active { transform: scale(.96); }
 
     .opt {
@@ -283,33 +274,6 @@
       font-size: 1.25em;
     }
     .wrongmsg.shake { animation: shake .4s; }
-
-    /* text boxes */
-    .inputs { max-width: 330px; margin: 0 auto 10px; }
-    .inp {
-      display: block;
-      width: 100%;
-      box-sizing: border-box;
-      margin-bottom: 10px;
-      padding: 12px 14px;
-      border-radius: 14px;
-      border: 2px solid #940400;
-      background: #fff;
-      color: #2D120D;
-      font-family: 'Nunito', sans-serif;
-      font-weight: 700;
-      font-size: 16px;
-      text-align: left;
-    }
-    textarea.inp { height: 100px; resize: none; }
-    .tease {
-      min-height: 1.4em;
-      margin-bottom: 10px;
-      color: #940400;
-      font-family: 'Playfair Display', serif;
-      font-style: italic;
-      font-size: 1.15em;
-    }
 
     .foot { font-size: .65em; letter-spacing: .25em; margin-top: 26px; opacity: .7; }
 
@@ -404,7 +368,7 @@
         <div class="t-label">Bailey says</div>
         <div class="t-line"></div>
         <div class="t-title">Hi, I’m Bailey 🐻</div>
-        <div class="t-body" style="margin-top:10px;">Your girlfriend sent you on a mission: find <b>3 codes</b> across <b>3 challenges</b> to unlock something special, just for you. 🎁</div>
+        <div class="t-body" style="margin-top:10px;">Your girlfriend sent you on a mission: find <b>6 codes</b> across <b>3 challenges</b> to unlock something special, just for you. 🎁</div>
         <div class="t-body" style="margin-top:10px;">Challenge one: <i>So you think you know her?</i> Easy starters round.</div>
       </div>
       <button class="btn" onclick="startQuiz()">Bring it on 😏</button>
@@ -431,67 +395,15 @@
       <button class="btn" onclick="show('quizher')">Continue ➜</button>
     </div>
 
-    <!-- SCREEN 5: his turn, he writes five questions for her -->
+    <!-- SCREEN 5: his turn to quiz her -->
     <div class="screen" id="quizher">
       <div class="tile cream">
         <div class="t-label">Bailey says</div>
         <div class="t-line"></div>
-        <div class="t-title">Your turn. 😏</div>
-        <div class="t-body" style="margin-top:10px;">Write five questions for her. She has to answer them honestly. No cheating (cheating is allowed).</div>
+        <div class="t-title">Your turn.</div>
+        <div class="t-body" style="margin-top:10px;">Wanna quiz her? Ask her five questions. She has to answer. No cheating (cheating is allowed). 😏</div>
       </div>
-      <div class="inputs">
-        <input class="inp" id="hq1" maxlength="120" placeholder="Question 1…">
-        <input class="inp" id="hq2" maxlength="120" placeholder="Question 2…">
-        <input class="inp" id="hq3" maxlength="120" placeholder="Question 3…">
-        <input class="inp" id="hq4" maxlength="120" placeholder="Question 4…">
-        <input class="inp" id="hq5" maxlength="120" placeholder="Question 5…">
-      </div>
-      <div class="tease" id="hqMsg"></div>
-      <button class="btn ghost" onclick="sendQuestions()">Send to her 💌</button>
-      <button class="btn" onclick="show('judge')">She answered ➜</button>
-    </div>
-
-    <!-- SCREEN 5b: did she get them right? -->
-    <div class="screen" id="judge">
-      <div class="tile dark">
-        <div class="t-label">Bailey asks</div>
-        <div class="t-line"></div>
-        <div class="t-title">Did she get them all right? 👀</div>
-      </div>
-      <button class="btn" onclick="show('remark')">Yes, all five 🎉</button>
-      <button class="btn ghost" onclick="show('forfeit')">Some wrong 😏</button>
-    </div>
-
-    <!-- SCREEN 5c: she got them all right, so he leaves a remark -->
-    <div class="screen" id="remark">
-      <div class="tile red">
-        <div class="t-label">Bailey says</div>
-        <div class="t-line"></div>
-        <div class="t-title">She earned it. 🏆</div>
-        <div class="t-body" style="margin-top:10px;">Leave her a remark.</div>
-      </div>
-      <div class="inputs">
-        <textarea class="inp" id="remarkText" maxlength="300" placeholder="Write her something sweet… or cheeky 😏"></textarea>
-      </div>
-      <div class="tease" id="remarkMsg"></div>
-      <button class="btn ghost" onclick="sendNote('remarkText', 'remarkMsg', 'Bailey here 🐻 You got all five right. He left you a remark:')">Send to her 💌</button>
-      <button class="btn" onclick="revealCode()">Get my code ➜</button>
-    </div>
-
-    <!-- SCREEN 5d: she got some wrong, so he gives a forfeit -->
-    <div class="screen" id="forfeit">
-      <div class="tile red">
-        <div class="t-label">Bailey says</div>
-        <div class="t-line"></div>
-        <div class="t-title">Bailey is disappointed in her. 🐻</div>
-        <div class="t-body" style="margin-top:10px;">Give her a forfeit or a dare. Make it good.</div>
-      </div>
-      <div class="inputs">
-        <textarea class="inp" id="forfeitText" maxlength="300" placeholder="Her forfeit is…"></textarea>
-      </div>
-      <div class="tease" id="forfeitMsg"></div>
-      <button class="btn ghost" onclick="sendNote('forfeitText', 'forfeitMsg', 'Bailey here 🐻 You missed some. Here is your forfeit:')">Send to her 💌</button>
-      <button class="btn" onclick="revealCode()">Get my code ➜</button>
+      <button class="btn" onclick="revealCode()">All five asked ✅</button>
     </div>
 
     <!-- SCREEN 6: the first code -->
@@ -644,43 +556,6 @@
         : "Good boy. 🐻";
       document.getElementById('resultText').textContent = msg;
       show('result');
-    }
-
-    // ----- sharing through his phone's share sheet (no phone numbers stored anywhere) -----
-    function share(text) {
-      if (navigator.share) {
-        navigator.share({ text: text }).catch(() => {});
-      } else {
-        window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
-      }
-    }
-
-    // his five questions for her
-    function sendQuestions() {
-      const lines = [];
-      for (let i = 1; i <= 5; i++) {
-        const v = document.getElementById('hq' + i).value.trim();
-        if (v) lines.push((lines.length + 1) + '. ' + v);
-      }
-      const msg = document.getElementById('hqMsg');
-      if (!lines.length) {
-        msg.textContent = 'Write at least one, babe. 😏';
-        return;
-      }
-      msg.textContent = '';
-      share('Bailey here 🐻 Your boyfriend has questions for you. Answer honestly. 😏\n\n' + lines.join('\n'));
-    }
-
-    // his remark (if she got them right) or her forfeit (if she didn't)
-    function sendNote(textId, msgId, intro) {
-      const v = document.getElementById(textId).value.trim();
-      const msg = document.getElementById(msgId);
-      if (!v) {
-        msg.textContent = 'Write something first, babe. 😏';
-        return;
-      }
-      msg.textContent = '';
-      share(intro + '\n\n' + v);
     }
 
     // the code "decrypts" on screen, very on-brand for him

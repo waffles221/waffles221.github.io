@@ -1,53 +1,122 @@
 <!DOCTYPE html>
 <html>
 <head>
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Classified</title>
-  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&family=Nunito:wght@700&display=swap" rel="stylesheet">
 
   <style>
+    /* PALETTE: Whispy Blue #BFCFDE, Sangria #940400, Cosmic Latte #FFF8E6,
+       Coffee Bean #2D120D, Deep Black #0B0B0B */
+
     body {
       margin: 0;
       min-height: 100vh;
-      /* satin sheen: blue and cream with a slow shimmer */
-      background: linear-gradient(135deg, #BFCFDE, #FFF8E6 40%, #BFCFDE 70%, #FFF8E6);
-      background-size: 300% 300%;
-      animation: satin 14s ease-in-out infinite;
+      background: #BFCFDE;
       color: #2D120D;
       font-family: 'Nunito', sans-serif;
       font-weight: 700;
       text-align: center;
-      padding: 30px;
-      box-sizing: border-box;
-      overflow: hidden;
-    }
-    @keyframes satin {
-      0%, 100% { background-position: 0% 50%; }
-      50%      { background-position: 100% 50%; }
+      overflow-x: hidden;
     }
 
-    h1 {
-      font-family: 'Pacifico', cursive;
-      color: #940400;
-      font-size: 2.1em;
-      text-shadow: 0 2px 6px rgba(148, 4, 0, .25);
-      animation: fadeUp 1s ease both;
+    .satin {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(120% 60% at 20% 10%, rgba(255,255,255,.75), transparent 55%),
+        radial-gradient(100% 50% at 90% 40%, rgba(255,248,230,.7), transparent 60%),
+        radial-gradient(120% 70% at 30% 95%, rgba(255,255,255,.6), transparent 55%),
+        linear-gradient(160deg, #BFCFDE, #9DB3C9 50%, #BFCFDE);
+      background-size: 200% 200%;
+      animation: satin 16s ease-in-out infinite;
     }
+    @keyframes satin {
+      0%, 100% { background-position: 0% 0%; }
+      50%      { background-position: 100% 100%; }
+    }
+
+    #app { position: relative; z-index: 2; padding: 0 20px 40px; }
+
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(15px); }
+      from { opacity: 0; transform: translateY(16px); }
       to   { opacity: 1; transform: translateY(0); }
     }
 
-    /* the bear floats gently */
+    .ticker {
+      position: relative;
+      z-index: 3;
+      background: #0B0B0B;
+      color: #FFF8E6;
+      overflow: hidden;
+      white-space: nowrap;
+      font-size: .68em;
+      letter-spacing: .28em;
+      padding: 9px 0;
+    }
+    .ticker div {
+      display: inline-block;
+      animation: marquee 22s linear infinite;
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    .mast {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 3.6em;
+      line-height: 1;
+      margin: 22px 0 8px;
+      background: linear-gradient(180deg, #C2150D, #940400 55%, #5E0200);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 3px 4px rgba(148, 4, 0, .25));
+      animation: fadeUp .9s ease both;
+    }
+    .kicker {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      justify-content: center;
+      font-size: .72em;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      animation: fadeUp .9s .15s ease both;
+    }
+    .kicker::before, .kicker::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: #2D120D;
+      opacity: .4;
+    }
+
+    .frame {
+      position: relative;
+      width: 180px;
+      height: 180px;
+      margin: 20px auto 22px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 25%, #fff, #DDE7F0 55%, #BFCFDE);
+      border: 4px solid #FFF8E6;
+      box-shadow: 0 14px 28px rgba(45, 18, 13, .25), inset 0 3px 6px #fff;
+      display: grid;
+      place-items: center;
+    }
     .bear {
-      width: 190px;
-      margin: 10px auto 0;
-      animation: float 3.5s ease-in-out infinite, fadeUp 1s .3s ease both;
-      filter: drop-shadow(0 12px 10px rgba(45, 18, 13, .25));
+      width: 130px;
+      animation: float 3.5s ease-in-out infinite;
+      filter: drop-shadow(0 8px 6px rgba(45, 18, 13, .25));
     }
     @keyframes float {
       0%, 100% { transform: translateY(0); }
-      50%      { transform: translateY(-10px); }
+      50%      { transform: translateY(-8px); }
     }
     .blink {
       transform-box: fill-box;
@@ -58,70 +127,140 @@
       0%, 92%, 100% { transform: scaleY(1); }
       96%           { transform: scaleY(.1); }
     }
-
-    /* glossy speech bubble */
-    .bubble {
-      position: relative;
-      background: linear-gradient(#FFFFFF, #FFF8E6 60%, #F3E6CC);
-      border: 3px solid #940400;
-      border-radius: 22px;
-      padding: 15px;
-      max-width: 300px;
-      margin: 22px auto 28px;
-      box-shadow: 0 8px 18px rgba(148, 4, 0, .2), inset 0 2px 4px #fff;
-      animation: fadeUp 1s .6s ease both;
+    .sparkle {
+      position: absolute;
+      color: #940400;
+      animation: twinkle 2.6s ease-in-out infinite;
     }
-    .bubble::before {            /* little tail pointing at the bear */
+    @keyframes twinkle {
+      0%, 100% { opacity: .15; transform: scale(.6); }
+      50%      { opacity: 1;   transform: scale(1.1); }
+    }
+
+    .screen { display: none; }
+    .screen.active { display: block; }
+    .screen.active > * { animation: fadeUp .7s ease both; }
+    .screen.active > *:nth-child(2) { animation-delay: .12s; }
+    .screen.active > *:nth-child(3) { animation-delay: .24s; }
+    .screen.active > *:nth-child(4) { animation-delay: .36s; }
+
+    .tile {
+      position: relative;
+      max-width: 330px;
+      margin: 0 auto 20px;
+      padding: 20px 20px 18px;
+      border-radius: 24px;
+      text-align: left;
+      overflow: hidden;
+      box-shadow: 0 12px 24px rgba(45, 18, 13, .22), inset 0 2px 4px rgba(255, 255, 255, .5);
+    }
+    .tile::after {
       content: "";
       position: absolute;
-      top: -14px; left: 50%;
-      margin-left: -10px;
-      border: 10px solid transparent;
-      border-bottom-color: #940400;
-      border-top: 0;
+      top: 0; left: 0; right: 0;
+      height: 48%;
+      background: linear-gradient(rgba(255, 255, 255, .28), rgba(255, 255, 255, 0));
+      border-radius: 24px 24px 60% 60% / 24px 24px 30% 30%;
+      pointer-events: none;
+    }
+    .tile.red   { background: linear-gradient(160deg, #B00A04, #940400 50%, #6B0300); color: #FFF8E6; }
+    .tile.cream { background: linear-gradient(160deg, #FFFFFF, #FFF8E6 55%, #F1E4C8); color: #2D120D; }
+    .tile.dark  { background: linear-gradient(160deg, #3D1A14, #2D120D 60%, #1A0A07); color: #FFF8E6; }
+    .tile.black { background: linear-gradient(160deg, #1F1F1F, #0B0B0B); color: #FFF8E6; }
+
+    .t-title {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 1.8em;
+      line-height: 1.15;
+    }
+    .t-title.q { font-size: 1.35em; }
+    .t-line { height: 1px; background: currentColor; opacity: .35; margin: 10px 0 12px; }
+    .t-label { font-size: .68em; letter-spacing: .25em; text-transform: uppercase; opacity: .85; }
+    .t-body { line-height: 1.45; }
+
+    .big {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 5.4em;
+      line-height: 1;
+      letter-spacing: .04em;
+      text-align: center;
+      margin: 6px 0 10px;
+      animation: glow 2.5s ease-in-out infinite;
+    }
+    @keyframes glow {
+      0%, 100% { text-shadow: 0 0 6px rgba(255, 248, 230, .2); }
+      50%      { text-shadow: 0 0 22px rgba(255, 248, 230, .7); }
     }
 
-    /* glossy cherry button with a shine that sweeps across */
-    button {
+    .btn {
       position: relative;
       overflow: hidden;
       background: linear-gradient(#C2150D, #940400 55%, #6E0300);
       color: #FFF8E6;
       border: none;
-      border-radius: 24px;
-      padding: 14px 30px;
+      border-radius: 26px;
+      padding: 15px 34px;
       font-family: 'Nunito', sans-serif;
       font-weight: 700;
       font-size: 1.05em;
-      box-shadow: 0 8px 16px rgba(148, 4, 0, .4), inset 0 2px 3px rgba(255, 255, 255, .4);
-      animation: fadeUp 1s .9s ease both;
+      box-shadow: 0 10px 18px rgba(148, 4, 0, .4), inset 0 2px 3px rgba(255, 255, 255, .45);
     }
-    button::before {             /* the glossy highlight on top */
+    .btn::before {
       content: "";
       position: absolute;
       top: 0; left: 0; right: 0;
       height: 50%;
       background: linear-gradient(rgba(255, 255, 255, .35), rgba(255, 255, 255, 0));
     }
-    button::after {              /* the moving shine */
+    .btn::after {
       content: "";
       position: absolute;
       top: 0; left: -60%;
       width: 40%; height: 100%;
-      background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .5), transparent);
+      background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .55), transparent);
       animation: shine 3.5s ease-in-out infinite;
     }
     @keyframes shine {
       0%, 60% { left: -60%; }
       100%    { left: 130%; }
     }
+    .btn:active, .opt:active { transform: scale(.96); }
 
-    /* snowflakes */
+    .opt {
+      display: block;
+      width: 100%;
+      max-width: 330px;
+      margin: 0 auto 12px;
+      padding: 14px 18px;
+      background: linear-gradient(160deg, #FFFFFF, #FFF8E6 60%, #F1E4C8);
+      color: #2D120D;
+      border: none;
+      border-radius: 18px;
+      text-align: left;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 1em;
+      box-shadow: 0 6px 12px rgba(45, 18, 13, .18), inset 0 2px 3px #fff;
+      transition: transform .15s;
+    }
+    .opt.picked {
+      background: linear-gradient(160deg, #B00A04, #6B0300);
+      color: #FFF8E6;
+    }
+
+    .foot { font-size: .65em; letter-spacing: .25em; margin-top: 26px; opacity: .7; }
+
     .flake {
       position: fixed;
-      top: -20px;
-      color: #fff;
-      text-shadow: 0 0 6px rgba(191, 207, 222, .9);
+      top: -10px;
+      z-index: 1;
+      background: #fff;
+      border-radius: 50%;
+      box-shadow: 0 0 8px rgba(255, 255, 255, .9);
       pointer-events: none;
       animation: fall linear infinite;
     }
@@ -135,64 +274,269 @@
   </style>
 </head>
 <body>
-  <h1>Classified: Eyes Only, Babe 🔐</h1>
+  <div class="satin"></div>
 
-  <!-- the cuddly bear, drawn from shapes -->
-  <svg class="bear" viewBox="0 0 200 210" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <radialGradient id="fur" cx="40%" cy="30%" r="80%">
-        <stop offset="0%" stop-color="#B57A4C"/>
-        <stop offset="100%" stop-color="#7A4A2B"/>
-      </radialGradient>
-    </defs>
-    <!-- ears -->
-    <circle cx="48" cy="52" r="28" fill="url(#fur)"/>
-    <circle cx="48" cy="52" r="14" fill="#E3B48C"/>
-    <circle cx="152" cy="52" r="28" fill="url(#fur)"/>
-    <circle cx="152" cy="52" r="14" fill="#E3B48C"/>
-    <!-- head -->
-    <ellipse cx="100" cy="105" rx="72" ry="64" fill="url(#fur)"/>
-    <ellipse cx="75" cy="70" rx="28" ry="14" fill="#fff" opacity=".18"/>
-    <!-- snout -->
-    <ellipse cx="100" cy="127" rx="30" ry="24" fill="#EBC9A5"/>
-    <ellipse cx="100" cy="117" rx="10" ry="7" fill="#2D120D"/>
-    <ellipse cx="97" cy="115" rx="3" ry="1.8" fill="#fff" opacity=".7"/>
-    <path d="M100 124 V132 M100 132 Q92 140 84 134 M100 132 Q108 140 116 134"
-          stroke="#2D120D" stroke-width="3" fill="none" stroke-linecap="round"/>
-    <!-- eyes -->
-    <g class="blink">
-      <circle cx="72" cy="98" r="8" fill="#2D120D"/>
-      <circle cx="69.5" cy="95" r="2.8" fill="#fff"/>
-    </g>
-    <g class="blink">
-      <circle cx="128" cy="98" r="8" fill="#2D120D"/>
-      <circle cx="125.5" cy="95" r="2.8" fill="#fff"/>
-    </g>
-    <!-- blush -->
-    <ellipse cx="55" cy="122" rx="11" ry="7" fill="#E58A8A" opacity=".55"/>
-    <ellipse cx="145" cy="122" rx="11" ry="7" fill="#E58A8A" opacity=".55"/>
-    <!-- cosy sangria scarf -->
-    <path d="M42 158 Q100 192 158 158 L164 180 Q100 214 36 180 Z" fill="#940400"/>
-    <path d="M50 164 Q100 190 150 164" stroke="#fff" stroke-width="3" fill="none" opacity=".25" stroke-linecap="round"/>
-  </svg>
+  <div class="ticker">
+    <div>
+      CLASSIFIED ✦ EYES ONLY ✦ CHRISTMAS EDITION ✦ BAILEY APPROVED ✦ NO SPOILERS ✦ CLASSIFIED ✦ EYES ONLY ✦ CHRISTMAS EDITION ✦ BAILEY APPROVED ✦ NO SPOILERS ✦&nbsp;
+      CLASSIFIED ✦ EYES ONLY ✦ CHRISTMAS EDITION ✦ BAILEY APPROVED ✦ NO SPOILERS ✦ CLASSIFIED ✦ EYES ONLY ✦ CHRISTMAS EDITION ✦ BAILEY APPROVED ✦ NO SPOILERS ✦&nbsp;
+    </div>
+  </div>
 
-  <div class="bubble">Warning: wrong answers may result in teasing. 🐻</div>
+  <div id="app">
 
-  <button>Let's go ❄️</button>
+    <div id="masthead">
+      <div class="mast">Classified</div>
+      <div class="kicker">Eyes only, babe 🔐</div>
+    </div>
+
+    <!-- Bailey, drawn from shapes -->
+    <div class="frame">
+      <span class="sparkle" style="top:14px; left:20px;">✦</span>
+      <span class="sparkle" style="top:30px; right:16px; animation-delay:.8s;">✦</span>
+      <span class="sparkle" style="bottom:20px; left:30px; animation-delay:1.6s;">✦</span>
+      <svg class="bear" viewBox="0 0 200 210" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="fur" cx="40%" cy="30%" r="80%">
+            <stop offset="0%" stop-color="#B57A4C"/>
+            <stop offset="100%" stop-color="#7A4A2B"/>
+          </radialGradient>
+        </defs>
+        <circle cx="48" cy="52" r="28" fill="url(#fur)"/>
+        <circle cx="48" cy="52" r="14" fill="#E3B48C"/>
+        <circle cx="152" cy="52" r="28" fill="url(#fur)"/>
+        <circle cx="152" cy="52" r="14" fill="#E3B48C"/>
+        <ellipse cx="100" cy="105" rx="72" ry="64" fill="url(#fur)"/>
+        <ellipse cx="75" cy="70" rx="28" ry="14" fill="#fff" opacity=".18"/>
+        <ellipse cx="100" cy="127" rx="30" ry="24" fill="#EBC9A5"/>
+        <ellipse cx="100" cy="117" rx="10" ry="7" fill="#2D120D"/>
+        <ellipse cx="97" cy="115" rx="3" ry="1.8" fill="#fff" opacity=".7"/>
+        <path d="M100 124 V132 M100 132 Q92 140 84 134 M100 132 Q108 140 116 134"
+              stroke="#2D120D" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <g class="blink">
+          <circle cx="72" cy="98" r="8" fill="#2D120D"/>
+          <circle cx="69.5" cy="95" r="2.8" fill="#fff"/>
+        </g>
+        <g class="blink">
+          <circle cx="128" cy="98" r="8" fill="#2D120D"/>
+          <circle cx="125.5" cy="95" r="2.8" fill="#fff"/>
+        </g>
+        <ellipse cx="55" cy="122" rx="11" ry="7" fill="#E58A8A" opacity=".55"/>
+        <ellipse cx="145" cy="122" rx="11" ry="7" fill="#E58A8A" opacity=".55"/>
+        <path d="M42 158 Q100 192 158 158 L164 180 Q100 214 36 180 Z" fill="#940400"/>
+        <path d="M50 164 Q100 190 150 164" stroke="#fff" stroke-width="3" fill="none" opacity=".25" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <!-- SCREEN 1: the warning -->
+    <div class="screen active" id="start">
+      <div class="tile red">
+        <div class="t-title">Warning.</div>
+        <div class="t-line"></div>
+        <div class="t-body">Wrong answers may result in teasing. 🐻</div>
+      </div>
+      <button class="btn" onclick="goHello()">Let’s go ❄️</button>
+      <div class="foot">ISSUE NO. 1 · CHRISTMAS EDITION</div>
+    </div>
+
+    <!-- SCREEN 2: Bailey introduces the mission -->
+    <div class="screen" id="hello">
+      <div class="tile cream">
+        <div class="t-label">Bailey says</div>
+        <div class="t-line"></div>
+        <div class="t-title">Hi, I’m Bailey 🐻</div>
+        <div class="t-body" style="margin-top:10px;">Your girlfriend sent you on a mission: find <b>6 codes</b> across <b>3 challenges</b> to unlock something special, just for you. 🎁</div>
+        <div class="t-body" style="margin-top:10px;">Challenge one: <i>So you think you know her?</i> Easy starters round.</div>
+      </div>
+      <button class="btn" onclick="startQuiz()">Bring it on 😏</button>
+    </div>
+
+    <!-- SCREEN 3: the questions -->
+    <div class="screen" id="quiz">
+      <div class="tile red">
+        <div class="t-label" id="progress"></div>
+        <div class="t-line"></div>
+        <div class="t-title q" id="question"></div>
+      </div>
+      <div id="options"></div>
+    </div>
+
+    <!-- SCREEN 4: the result -->
+    <div class="screen" id="result">
+      <div class="tile dark">
+        <div class="t-label">Bailey says</div>
+        <div class="t-line"></div>
+        <div class="t-title" id="resultText"></div>
+      </div>
+      <button class="btn" onclick="show('quizher')">Continue ➜</button>
+    </div>
+
+    <!-- SCREEN 5: his turn to quiz her -->
+    <div class="screen" id="quizher">
+      <div class="tile cream">
+        <div class="t-label">Bailey says</div>
+        <div class="t-line"></div>
+        <div class="t-title">Your turn.</div>
+        <div class="t-body" style="margin-top:10px;">Wanna quiz her? Ask her five questions. She has to answer. No cheating (cheating is allowed). 😏</div>
+      </div>
+      <button class="btn" onclick="revealCode()">All five asked ✅</button>
+    </div>
+
+    <!-- SCREEN 6: the first code -->
+    <div class="screen" id="code">
+      <div class="tile black">
+        <div class="t-label">First code</div>
+        <div class="t-line"></div>
+        <div class="big" id="codeNum">??</div>
+        <div class="t-body">Good boy. Remember it. You’re going to need it. 🔐</div>
+      </div>
+    </div>
+
+  </div>
 
   <!-- hint: the real clues are hidden where only a nerd would look -->
+  <!-- code: 00. Just kidding. Nice try, answer the questions. 🐻 -->
 
   <script>
-    // makes 18 gentle snowflakes
-    for (let i = 0; i < 18; i++) {
+    console.log('%cNice try. Answer the questions. 🐻', 'font-size:18px;color:#940400;font-weight:bold;');
+
+    // ===== YOUR QUESTIONS (change the words here any time) =====
+    const quiz = [
+      {
+        q: "What month did we first start talking romantically? 👀",
+        options: ["October", "March", "August", "September"],
+        answer: "March"
+      },
+      {
+        q: "What are her top two date ideas?",
+        options: [
+          "Late night movies on the couch & the beach",
+          "Arcade & sip and paint",
+          "Karaoke & sightseeing",
+          "Picnics & road trips"
+        ],
+        answer: "Late night movies on the couch & the beach"
+      },
+      {
+        q: "Is she a hugger or a kisser?",
+        options: ["Hugger", "Kisser", "Depends on the snacks"],
+        answer: "Hugger"
+      },
+      {
+        q: "What’s her favourite game to play with you?",
+        options: ["Ocho", "Bowling", "Random Q&A", "Guess the person"],
+        answer: "Ocho"
+      },
+      {
+        q: "Which song does she listen to when she misses you?",
+        options: [
+          "Do I Wanna Know? (BBC Live) – Hozier",
+          "Yebba’s Heartbreak – Drake, Yebba",
+          "Lean On – Miles Caton",
+          "Summer Rain – Jacob Collier"
+        ],
+        answer: "Do I Wanna Know? (BBC Live) – Hozier"
+      }
+    ];
+
+    let current = 0;
+    let score = 0;
+
+    // shows one screen and hides the others
+    function show(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      window.scrollTo(0, 0);
+    }
+
+    function goHello() {
+      document.getElementById('masthead').style.display = 'none';
+      show('hello');
+    }
+
+    function startQuiz() {
+      current = 0;
+      score = 0;
+      showQuestion();
+      show('quiz');
+    }
+
+    function showQuestion() {
+      const item = quiz[current];
+      document.getElementById('progress').textContent = 'Question ' + (current + 1) + ' / ' + quiz.length;
+      document.getElementById('question').textContent = item.q;
+
+      const box = document.getElementById('options');
+      box.innerHTML = '';
+
+      // shuffle so the right answer isn't always in the same spot
+      const shuffled = item.options.slice().sort(() => Math.random() - 0.5);
+
+      shuffled.forEach(text => {
+        const b = document.createElement('button');
+        b.className = 'opt';
+        b.textContent = text;
+        b.onclick = () => pick(b, text);
+        box.appendChild(b);
+      });
+    }
+
+    function pick(button, text) {
+      document.querySelectorAll('.opt').forEach(o => o.onclick = null);  // stop double taps
+      button.classList.add('picked');
+      if (text === quiz[current].answer) score++;
+
+      setTimeout(() => {
+        current++;
+        if (current < quiz.length) {
+          showQuestion();
+        } else {
+          finish();
+        }
+      }, 500);
+    }
+
+    function finish() {
+      const msg = (score === quiz.length)
+        ? "Mommy’s good boy. 🐻💛"
+        : "Good boy. 🐻";
+      document.getElementById('resultText').textContent = msg;
+      show('result');
+    }
+
+    // the code "decrypts" on screen, very on-brand for him
+    function revealCode() {
+      show('code');
+      const el = document.getElementById('codeNum');
+      // Nice try 😏 Answer the questions.
+      const finalText = atob('MjU=');
+      const chars = '01#$%&@*?ABCDEF';
+      let n = 0;
+      const timer = setInterval(() => {
+        n++;
+        let out = '';
+        for (let k = 0; k < finalText.length; k++) {
+          out += (n > 12 + k * 8) ? finalText[k] : chars[Math.floor(Math.random() * chars.length)];
+        }
+        el.textContent = out;
+        if (n > 12 + finalText.length * 8) {
+          clearInterval(timer);
+          el.textContent = finalText;
+        }
+      }, 60);
+    }
+
+    // snow
+    for (let i = 0; i < 22; i++) {
       const f = document.createElement('div');
+      const size = 3 + Math.random() * 5;
       f.className = 'flake';
-      f.textContent = '❄';
+      f.style.width = size + 'px';
+      f.style.height = size + 'px';
       f.style.left = Math.random() * 100 + 'vw';
-      f.style.fontSize = (8 + Math.random() * 12) + 'px';
       f.style.opacity = 0.4 + Math.random() * 0.5;
-      f.style.animationDuration = (8 + Math.random() * 8) + 's';
-      f.style.animationDelay = (-Math.random() * 12) + 's';
+      f.style.animationDuration = (9 + Math.random() * 9) + 's';
+      f.style.animationDelay = (-Math.random() * 14) + 's';
       document.body.appendChild(f);
     }
   </script>

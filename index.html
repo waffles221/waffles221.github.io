@@ -9,48 +9,192 @@
     body {
       margin: 0;
       min-height: 100vh;
-      background: linear-gradient(#FFF8E6, #BFCFDE); /* Cosmic Latte to Whispy Blue */
-      color: #2D120D;                                /* Coffee Bean text */
+      /* satin sheen: blue and cream with a slow shimmer */
+      background: linear-gradient(135deg, #BFCFDE, #FFF8E6 40%, #BFCFDE 70%, #FFF8E6);
+      background-size: 300% 300%;
+      animation: satin 14s ease-in-out infinite;
+      color: #2D120D;
       font-family: 'Nunito', sans-serif;
       font-weight: 700;
       text-align: center;
       padding: 30px;
       box-sizing: border-box;
+      overflow: hidden;
     }
+    @keyframes satin {
+      0%, 100% { background-position: 0% 50%; }
+      50%      { background-position: 100% 50%; }
+    }
+
     h1 {
       font-family: 'Pacifico', cursive;
-      color: #940400;                                /* Sangria */
-      font-size: 2.2em;
+      color: #940400;
+      font-size: 2.1em;
+      text-shadow: 0 2px 6px rgba(148, 4, 0, .25);
+      animation: fadeUp 1s ease both;
     }
-    .bear { font-size: 90px; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(15px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* the bear floats gently */
+    .bear {
+      width: 190px;
+      margin: 10px auto 0;
+      animation: float 3.5s ease-in-out infinite, fadeUp 1s .3s ease both;
+      filter: drop-shadow(0 12px 10px rgba(45, 18, 13, .25));
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-10px); }
+    }
+    .blink {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: blink 4s infinite;
+    }
+    @keyframes blink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      96%           { transform: scaleY(.1); }
+    }
+
+    /* glossy speech bubble */
     .bubble {
-      background: #FFF8E6;
+      position: relative;
+      background: linear-gradient(#FFFFFF, #FFF8E6 60%, #F3E6CC);
       border: 3px solid #940400;
-      border-radius: 20px;
+      border-radius: 22px;
       padding: 15px;
       max-width: 300px;
-      margin: 10px auto 25px;
+      margin: 22px auto 28px;
+      box-shadow: 0 8px 18px rgba(148, 4, 0, .2), inset 0 2px 4px #fff;
+      animation: fadeUp 1s .6s ease both;
     }
+    .bubble::before {            /* little tail pointing at the bear */
+      content: "";
+      position: absolute;
+      top: -14px; left: 50%;
+      margin-left: -10px;
+      border: 10px solid transparent;
+      border-bottom-color: #940400;
+      border-top: 0;
+    }
+
+    /* glossy cherry button with a shine that sweeps across */
     button {
-      background: #940400;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(#C2150D, #940400 55%, #6E0300);
       color: #FFF8E6;
       border: none;
-      border-radius: 20px;
-      padding: 12px 24px;
+      border-radius: 24px;
+      padding: 14px 30px;
       font-family: 'Nunito', sans-serif;
-      font-size: 1em;
+      font-weight: 700;
+      font-size: 1.05em;
+      box-shadow: 0 8px 16px rgba(148, 4, 0, .4), inset 0 2px 3px rgba(255, 255, 255, .4);
+      animation: fadeUp 1s .9s ease both;
+    }
+    button::before {             /* the glossy highlight on top */
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 50%;
+      background: linear-gradient(rgba(255, 255, 255, .35), rgba(255, 255, 255, 0));
+    }
+    button::after {              /* the moving shine */
+      content: "";
+      position: absolute;
+      top: 0; left: -60%;
+      width: 40%; height: 100%;
+      background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .5), transparent);
+      animation: shine 3.5s ease-in-out infinite;
+    }
+    @keyframes shine {
+      0%, 60% { left: -60%; }
+      100%    { left: 130%; }
+    }
+
+    /* snowflakes */
+    .flake {
+      position: fixed;
+      top: -20px;
+      color: #fff;
+      text-shadow: 0 0 6px rgba(191, 207, 222, .9);
+      pointer-events: none;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      to { transform: translateY(110vh) translateX(30px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
     }
   </style>
 </head>
 <body>
   <h1>Classified: Eyes Only, Babe 🔐</h1>
 
-  <div class="bear">🐻</div>
+  <!-- the cuddly bear, drawn from shapes -->
+  <svg class="bear" viewBox="0 0 200 210" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="fur" cx="40%" cy="30%" r="80%">
+        <stop offset="0%" stop-color="#B57A4C"/>
+        <stop offset="100%" stop-color="#7A4A2B"/>
+      </radialGradient>
+    </defs>
+    <!-- ears -->
+    <circle cx="48" cy="52" r="28" fill="url(#fur)"/>
+    <circle cx="48" cy="52" r="14" fill="#E3B48C"/>
+    <circle cx="152" cy="52" r="28" fill="url(#fur)"/>
+    <circle cx="152" cy="52" r="14" fill="#E3B48C"/>
+    <!-- head -->
+    <ellipse cx="100" cy="105" rx="72" ry="64" fill="url(#fur)"/>
+    <ellipse cx="75" cy="70" rx="28" ry="14" fill="#fff" opacity=".18"/>
+    <!-- snout -->
+    <ellipse cx="100" cy="127" rx="30" ry="24" fill="#EBC9A5"/>
+    <ellipse cx="100" cy="117" rx="10" ry="7" fill="#2D120D"/>
+    <ellipse cx="97" cy="115" rx="3" ry="1.8" fill="#fff" opacity=".7"/>
+    <path d="M100 124 V132 M100 132 Q92 140 84 134 M100 132 Q108 140 116 134"
+          stroke="#2D120D" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <!-- eyes -->
+    <g class="blink">
+      <circle cx="72" cy="98" r="8" fill="#2D120D"/>
+      <circle cx="69.5" cy="95" r="2.8" fill="#fff"/>
+    </g>
+    <g class="blink">
+      <circle cx="128" cy="98" r="8" fill="#2D120D"/>
+      <circle cx="125.5" cy="95" r="2.8" fill="#fff"/>
+    </g>
+    <!-- blush -->
+    <ellipse cx="55" cy="122" rx="11" ry="7" fill="#E58A8A" opacity=".55"/>
+    <ellipse cx="145" cy="122" rx="11" ry="7" fill="#E58A8A" opacity=".55"/>
+    <!-- cosy sangria scarf -->
+    <path d="M42 158 Q100 192 158 158 L164 180 Q100 214 36 180 Z" fill="#940400"/>
+    <path d="M50 164 Q100 190 150 164" stroke="#fff" stroke-width="3" fill="none" opacity=".25" stroke-linecap="round"/>
+  </svg>
 
   <div class="bubble">Warning: wrong answers may result in teasing. 🐻</div>
 
   <button>Let's go ❄️</button>
 
   <!-- hint: the real clues are hidden where only a nerd would look -->
+
+  <script>
+    // makes 18 gentle snowflakes
+    for (let i = 0; i < 18; i++) {
+      const f = document.createElement('div');
+      f.className = 'flake';
+      f.textContent = '❄';
+      f.style.left = Math.random() * 100 + 'vw';
+      f.style.fontSize = (8 + Math.random() * 12) + 'px';
+      f.style.opacity = 0.4 + Math.random() * 0.5;
+      f.style.animationDuration = (8 + Math.random() * 8) + 's';
+      f.style.animationDelay = (-Math.random() * 12) + 's';
+      document.body.appendChild(f);
+    }
+  </script>
 </body>
 </html>

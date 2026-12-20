@@ -2,28 +2,38 @@
 <html>
 <head>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mission: Find the Code</title>
-
-  <!-- Loads the two fonts -->
+  <title>Classified</title>
   <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@700&display=swap" rel="stylesheet">
 
   <style>
     body {
-      background: linear-gradient(#1b2a49, #3a2c4f); /* midnight blue to soft plum */
-      color: #fff4e0;                                /* warm cream text */
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(#FFF8E6, #BFCFDE); /* Cosmic Latte to Whispy Blue */
+      color: #2D120D;                                /* Coffee Bean text */
       font-family: 'Nunito', sans-serif;
-      font-weight: 700;                              /* bold */
+      font-weight: 700;
       text-align: center;
       padding: 30px;
+      box-sizing: border-box;
     }
     h1 {
-      font-family: 'Pacifico', cursive;              /* the pretty script */
-      color: #f4c95d;                                /* warm gold */
+      font-family: 'Pacifico', cursive;
+      color: #940400;                                /* Sangria */
       font-size: 2.2em;
     }
+    .bear { font-size: 90px; }
+    .bubble {
+      background: #FFF8E6;
+      border: 3px solid #940400;
+      border-radius: 20px;
+      padding: 15px;
+      max-width: 300px;
+      margin: 10px auto 25px;
+    }
     button {
-      background: #b5243f;                           /* cranberry */
-      color: #fff4e0;
+      background: #940400;
+      color: #FFF8E6;
       border: none;
       border-radius: 20px;
       padding: 12px 24px;
@@ -33,8 +43,14 @@
   </style>
 </head>
 <body>
-  <h1>Mission: Find the Code 🔐</h1>
-  <p>Hi! I need your help.</p>
+  <h1>Classified: Eyes Only, Babe 🔐</h1>
+
+  <div class="bear">🐻</div>
+
+  <div class="bubble">Warning: wrong answers may result in teasing. 🐻</div>
+
   <button>Let's go ❄️</button>
+
+  <!-- hint: the real clues are hidden where only a nerd would look -->
 </body>
 </html>

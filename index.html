@@ -44,6 +44,11 @@
       from { opacity: 0; transform: translateY(16px); }
       to   { opacity: 1; transform: translateY(0); }
     }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25%      { transform: translateX(-8px); }
+      75%      { transform: translateX(8px); }
+    }
 
     .ticker {
       position: relative;
@@ -251,6 +256,24 @@
       background: linear-gradient(160deg, #B00A04, #6B0300);
       color: #FFF8E6;
     }
+    .opt.wrong {
+      background: linear-gradient(160deg, #5A0A06, #2D120D);
+      color: #FFF8E6;
+      opacity: .7;
+      animation: shake .4s;
+    }
+    .opt.wrong::after { content: "  ✕"; }
+
+    .wrongmsg {
+      max-width: 330px;
+      min-height: 1.6em;
+      margin: 0 auto 12px;
+      color: #940400;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.25em;
+    }
+    .wrongmsg.shake { animation: shake .4s; }
 
     .foot { font-size: .65em; letter-spacing: .25em; margin-top: 26px; opacity: .7; }
 
@@ -359,6 +382,7 @@
         <div class="t-title q" id="question"></div>
       </div>
       <div id="options"></div>
+      <div class="wrongmsg" id="wrongMsg"></div>
     </div>
 
     <!-- SCREEN 4: the result -->
@@ -388,8 +412,9 @@
         <div class="t-label">First code</div>
         <div class="t-line"></div>
         <div class="big" id="codeNum">??</div>
-        <div class="t-body">Good boy. Remember it. You’re going to need it. 🔐</div>
+        <div class="t-body">Great! Remember it. You’re going to need it. 🔐</div>
       </div>
+      <button class="btn" id="nextBtn" style="display:none;" onclick="location.href='hideout-7f3a.html'">Challenge two ➜</button>
     </div>
 
   </div>
@@ -439,8 +464,18 @@
       }
     ];
 
+    // what Bailey says when he gets one wrong (add your own!)
+    const wrongLines = [
+      "Wrong! Try again 😏",
+      "Nope. Bailey is judging you. 🐻",
+      "Really? Try again. 👀",
+      "Ouch. She’s hurt. Try again. 💔"
+    ];
+
     let current = 0;
-    let score = 0;
+    let score = 0;          // counts questions he got right on the FIRST try
+    let missed = false;     // did he already get this question wrong?
+    let wrongCount = 0;
 
     // shows one screen and hides the others
     function show(id) {
@@ -462,6 +497,9 @@
     }
 
     function showQuestion() {
+      missed = false;
+      document.getElementById('wrongMsg').textContent = '';
+
       const item = quiz[current];
       document.getElementById('progress').textContent = 'Question ' + (current + 1) + ' / ' + quiz.length;
       document.getElementById('question').textContent = item.q;
@@ -482,18 +520,34 @@
     }
 
     function pick(button, text) {
-      document.querySelectorAll('.opt').forEach(o => o.onclick = null);  // stop double taps
-      button.classList.add('picked');
-      if (text === quiz[current].answer) score++;
+      if (text === quiz[current].answer) {
+        // RIGHT: lock the buttons and move on
+        document.querySelectorAll('.opt').forEach(o => o.onclick = null);
+        button.classList.add('picked');
+        document.getElementById('wrongMsg').textContent = '';
+        if (!missed) score++;
 
-      setTimeout(() => {
-        current++;
-        if (current < quiz.length) {
-          showQuestion();
-        } else {
-          finish();
-        }
-      }, 500);
+        setTimeout(() => {
+          current++;
+          if (current < quiz.length) {
+            showQuestion();
+          } else {
+            finish();
+          }
+        }, 500);
+      } else {
+        // WRONG: mark it, tease him, let him try again
+        missed = true;
+        button.classList.add('wrong');
+        button.onclick = null;
+
+        const msg = document.getElementById('wrongMsg');
+        msg.textContent = wrongLines[wrongCount % wrongLines.length];
+        wrongCount++;
+        msg.classList.remove('shake');
+        void msg.offsetWidth;          // restarts the shake
+        msg.classList.add('shake');
+      }
     }
 
     function finish() {
@@ -522,6 +576,7 @@
         if (n > 12 + finalText.length * 8) {
           clearInterval(timer);
           el.textContent = finalText;
+          document.getElementById('nextBtn').style.display = 'inline-block';
         }
       }, 60);
     }

@@ -45,4 +45,488 @@
 
     .frame {
       width: 130px; height: 130px; margin: 18px auto 16px; border-radius: 50%;
-      background: radial-gradient(circle at 35% 25%, #ff
+      background: radial-gradient(circle at 35% 25%, #fff, #DDE7F0 55%, #BFCFDE);
+      border: 4px solid #FFF8E6; box-shadow: 0 12px 24px rgba(45,18,13,.25), inset 0 3px 6px #fff;
+      display: grid; place-items: center;
+    }
+    .bear { width: 92px; animation: float 3.5s ease-in-out infinite; filter: drop-shadow(0 6px 5px rgba(45,18,13,.25)); }
+    .blinkeye { transform-box: fill-box; transform-origin: center; animation: blink 4s infinite; }
+
+    .screen { display: none; }
+    .screen.active { display: block; }
+    .screen.active > * { animation: fadeUp .7s ease both; }
+
+    .tile {
+      position: relative; max-width: 330px; margin: 0 auto 18px; padding: 20px 20px 18px;
+      border-radius: 24px; text-align: left; overflow: hidden;
+      box-shadow: 0 12px 24px rgba(45,18,13,.22), inset 0 2px 4px rgba(255,255,255,.5);
+    }
+    .tile::after {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 48%;
+      background: linear-gradient(rgba(255,255,255,.28), rgba(255,255,255,0));
+      border-radius: 24px 24px 60% 60% / 24px 24px 30% 30%; pointer-events: none;
+    }
+    .tile.red   { background: linear-gradient(160deg, #B00A04, #940400 50%, #6B0300); color: #FFF8E6; }
+    .tile.cream { background: linear-gradient(160deg, #FFFFFF, #FFF8E6 55%, #F1E4C8); color: #2D120D; }
+    .tile.dark  { background: linear-gradient(160deg, #3D1A14, #2D120D 60%, #1A0A07); color: #FFF8E6; }
+    .tile.black { background: linear-gradient(160deg, #1F1F1F, #0B0B0B); color: #FFF8E6; }
+    .t-title { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 700; font-size: 1.8em; line-height: 1.15; }
+    .t-title.q { font-size: 1.35em; }
+    .t-line { height: 1px; background: currentColor; opacity: .35; margin: 10px 0 12px; }
+    .t-label { font-size: .68em; letter-spacing: .25em; text-transform: uppercase; opacity: .85; }
+    .t-body { line-height: 1.45; }
+
+    .big { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 700; font-size: 5.4em; line-height: 1; letter-spacing: .04em; text-align: center; margin: 6px 0 10px; animation: glow 2.5s ease-in-out infinite; }
+
+    .btn {
+      position: relative; overflow: hidden; margin: 0 4px 10px;
+      background: linear-gradient(#C2150D, #940400 55%, #6E0300); color: #FFF8E6;
+      border: none; border-radius: 26px; padding: 14px 28px;
+      font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 1.02em;
+      box-shadow: 0 10px 18px rgba(148,4,0,.4), inset 0 2px 3px rgba(255,255,255,.45);
+    }
+    .btn::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 50%; background: linear-gradient(rgba(255,255,255,.35), rgba(255,255,255,0)); }
+    .btn::after { content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent); animation: shine 3.5s ease-in-out infinite; }
+    .btn.ghost { background: linear-gradient(160deg, #FFFFFF, #FFF8E6); color: #940400; border: 2px solid #940400; box-shadow: 0 6px 12px rgba(45,18,13,.18), inset 0 2px 3px #fff; }
+    .btn.ghost::before, .btn.ghost::after { display: none; }
+    .btn:active, .opt:active { transform: scale(.96); }
+
+    .opt {
+      display: block; width: 100%; max-width: 330px; margin: 0 auto 12px; padding: 14px 18px;
+      background: linear-gradient(160deg, #FFFFFF, #FFF8E6 60%, #F1E4C8); color: #2D120D;
+      border: none; border-radius: 18px; text-align: left;
+      font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 1em;
+      box-shadow: 0 6px 12px rgba(45,18,13,.18), inset 0 2px 3px #fff; transition: transform .15s;
+    }
+    .opt.picked { background: linear-gradient(160deg, #B00A04, #6B0300); color: #FFF8E6; }
+    .opt.faded { opacity: .45; }
+
+    .dodgebox { position: relative; max-width: 330px; height: 190px; margin: 0 auto 6px; }
+    .dodgebox .opt { position: absolute; margin: 0; }
+    .dodgebox .opt:first-child { top: 0; left: 0; right: 0; width: 100%; }
+    .dodgebox .opt.dodge { width: 58%; left: 0; top: 74px; z-index: 2; text-align: center; transition: left .25s, top .25s; }
+    .tease { min-height: 1.4em; margin-bottom: 10px; color: #940400; font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.15em; }
+
+    .pair { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .pair span { font-family: 'Playfair Display', serif; font-style: italic; }
+    .inp {
+      flex: 1; min-width: 0; padding: 11px 12px; border-radius: 14px; border: 2px solid #940400;
+      background: #fff; color: #2D120D; font-family: 'Nunito', sans-serif; font-weight: 700;
+      font-size: 16px; box-sizing: border-box;
+    }
+
+    .heartwrap { width: 210px; margin: 0 auto 6px; cursor: pointer; animation: heartbeat 1.4s ease-in-out infinite; filter: drop-shadow(0 14px 18px rgba(148,4,0,.45)); -webkit-tap-highlight-color: transparent; }
+    .heartwrap.crack { animation: shake .5s; }
+    .heartwrap.burst { animation: burst .6s ease forwards; }
+    .crackline { display: none; }
+    .heartwrap.crack .crackline { display: block; }
+    .caption { min-height: 1.5em; margin-bottom: 14px; color: #940400; font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.3em; }
+
+    .codes { display: flex; justify-content: center; align-items: baseline; gap: 10px; margin: 10px 0; font-family: 'Playfair Display', serif; font-style: italic; font-weight: 700; font-size: 3.3em; }
+    .cn { display: inline-block; opacity: 0; animation: popIn .7s var(--d) both, glow 2.5s 2.6s ease-in-out infinite; }
+    .sl { opacity: .4; }
+
+    .flash { position: fixed; inset: 0; z-index: 50; background: #fff; opacity: 0; pointer-events: none; }
+    .flash.go { animation: flashGo .6s ease-out; }
+    .conf { position: fixed; left: 50%; top: 45%; z-index: 40; pointer-events: none; color: #940400; animation: confetti 1.3s ease-out forwards; }
+
+    .flake { position: fixed; top: -10px; z-index: 1; background: #fff; border-radius: 50%; box-shadow: 0 0 8px rgba(255,255,255,.9); pointer-events: none; animation: fall linear infinite; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .cn { opacity: 1; } }
+  </style>
+</head>
+<body>
+  <div class="satin"></div>
+  <div class="flash" id="flash"></div>
+
+  <div class="ticker">
+    <div>
+      CLASSIFIED ✦ FINAL CLUE ✦ THIS OR THAT ✦ BAILEY APPROVED ✦ CLASSIFIED ✦ FINAL CLUE ✦ THIS OR THAT ✦ BAILEY APPROVED ✦&nbsp;
+      CLASSIFIED ✦ FINAL CLUE ✦ THIS OR THAT ✦ BAILEY APPROVED ✦ CLASSIFIED ✦ FINAL CLUE ✦ THIS OR THAT ✦ BAILEY APPROVED ✦&nbsp;
+    </div>
+  </div>
+
+  <div id="app">
+
+    <!-- Bailey -->
+    <div class="frame">
+      <svg class="bear" viewBox="0 0 200 210" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="fur" cx="40%" cy="30%" r="80%">
+            <stop offset="0%" stop-color="#B57A4C"/>
+            <stop offset="100%" stop-color="#7A4A2B"/>
+          </radialGradient>
+        </defs>
+        <circle cx="48" cy="52" r="28" fill="url(#fur)"/>
+        <circle cx="48" cy="52" r="14" fill="#E3B48C"/>
+        <circle cx="152" cy="52" r="28" fill="url(#fur)"/>
+        <circle cx="152" cy="52" r="14" fill="#E3B48C"/>
+        <ellipse cx="100" cy="105" rx="72" ry="64" fill="url(#fur)"/>
+        <ellipse cx="75" cy="70" rx="28" ry="14" fill="#fff" opacity=".18"/>
+        <ellipse cx="100" cy="127" rx="30" ry="24" fill="#EBC9A5"/>
+        <ellipse cx="100" cy="117" rx="10" ry="7" fill="#2D120D"/>
+        <path d="M100 124 V132 M100 132 Q92 140 84 134 M100 132 Q108 140 116 134" stroke="#2D120D" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <g class="blinkeye"><circle cx="72" cy="98" r="8" fill="#2D120D"/><circle cx="69.5" cy="95" r="2.8" fill="#fff"/></g>
+        <g class="blinkeye"><circle cx="128" cy="98" r="8" fill="#2D120D"/><circle cx="125.5" cy="95" r="2.8" fill="#fff"/></g>
+        <ellipse cx="55" cy="122" rx="11" ry="7" fill="#E58A8A" opacity=".55"/>
+        <ellipse cx="145" cy="122" rx="11" ry="7" fill="#E58A8A" opacity=".55"/>
+        <path d="M42 158 Q100 192 158 158 L164 180 Q100 214 36 180 Z" fill="#940400"/>
+      </svg>
+    </div>
+
+    <!-- INTRO -->
+    <div class="screen active" id="intro">
+      <div class="tile cream">
+        <div class="t-label">Bailey says</div>
+        <div class="t-line"></div>
+        <div class="t-title">Yayyy, you made it! 🎉</div>
+        <div class="t-body" style="margin-top:10px;">Ready for the last clue? Your incredible girlfriend thought you might find this a little interesting. Ready to play a game of <i>This or That</i>? 😏</div>
+      </div>
+      <button class="btn" onclick="startRounds()">Ready 😏</button>
+    </div>
+
+    <!-- THIS OR THAT ROUNDS -->
+    <div class="screen" id="round">
+      <div class="tile red">
+        <div class="t-label" id="qProg"></div>
+        <div class="t-line"></div>
+        <div class="t-title q" id="qText"></div>
+      </div>
+      <div id="qOpts"></div>
+      <div class="tile dark" id="qReact" style="display:none;">
+        <div class="t-title q" id="qReactText"></div>
+      </div>
+      <button class="btn" id="qNext" style="display:none;" onclick="nextRound()">Next ➜</button>
+    </div>
+
+    <!-- RESPONSES SAVED -->
+    <div class="screen" id="saved">
+      <div class="tile black">
+        <div class="t-label">Bailey’s report</div>
+        <div class="t-line"></div>
+        <div class="t-title">Responses saved. 💾</div>
+        <div class="t-body" style="margin-top:10px;">She will be hearing about what you picked soon. 😏</div>
+      </div>
+      <button class="btn ghost" onclick="sendPicks()">Send her my picks 💌</button>
+      <button class="btn" onclick="show('his')">Continue ➜</button>
+    </div>
+
+    <!-- HIS TURN -->
+    <div class="screen" id="his">
+      <div class="tile cream">
+        <div class="t-label">Bailey says</div>
+        <div class="t-line"></div>
+        <div class="t-title">Your turn. 😏</div>
+        <div class="t-body" style="margin-top:10px;">Write her a few This or Thats. She has to answer honestly.</div>
+      </div>
+      <div style="max-width:330px;margin:0 auto 10px;">
+        <div class="pair"><input class="inp" id="a1" maxlength="60" placeholder="This…"><span>or</span><input class="inp" id="b1" maxlength="60" placeholder="That…"></div>
+        <div class="pair"><input class="inp" id="a2" maxlength="60" placeholder="This…"><span>or</span><input class="inp" id="b2" maxlength="60" placeholder="That…"></div>
+        <div class="pair"><input class="inp" id="a3" maxlength="60" placeholder="This…"><span>or</span><input class="inp" id="b3" maxlength="60" placeholder="That…"></div>
+      </div>
+      <div class="tease" id="hisMsg"></div>
+      <button class="btn ghost" onclick="sendPairs()">Send to her 💌</button>
+      <button class="btn" onclick="show('heart')">Continue ➜</button>
+    </div>
+
+    <!-- THE HEART -->
+    <div class="screen" id="heart">
+      <div class="tile red">
+        <div class="t-label">Bailey says</div>
+        <div class="t-line"></div>
+        <div class="t-title">Your last code is locked in this heart. 🔒</div>
+      </div>
+      <div class="heartwrap" id="heartWrap" onclick="tapHeart()">
+        <svg viewBox="0 0 200 180" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="hg" cx="35%" cy="28%" r="85%">
+              <stop offset="0%" stop-color="#E8402F"/>
+              <stop offset="55%" stop-color="#940400"/>
+              <stop offset="100%" stop-color="#5E0200"/>
+            </radialGradient>
+          </defs>
+          <path d="M100 170 C20 110 0 60 40 30 C70 8 100 30 100 50 C100 30 130 8 160 30 C200 60 180 110 100 170 Z" fill="url(#hg)"/>
+          <ellipse cx="62" cy="48" rx="26" ry="13" fill="#fff" opacity=".3" transform="rotate(-28 62 48)"/>
+          <path class="crackline" d="M100 30 L92 62 L108 82 L94 112 L104 140" stroke="#FFF8E6" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="100" y="108" text-anchor="middle" font-size="42">🔒</text>
+        </svg>
+      </div>
+      <div class="caption" id="cap">Tap the heart…</div>
+
+      <div id="lastCode" style="display:none;">
+        <div class="tile black">
+          <div class="t-label">Last code</div>
+          <div class="t-line"></div>
+          <div class="big" id="codeNum">??</div>
+          <div class="t-body">Great! Now let’s put it all together. ✨</div>
+        </div>
+        <button class="btn" id="allBtn" style="display:none;" onclick="showAll()">Put it all together ✨</button>
+      </div>
+    </div>
+
+    <!-- ALL THE CODES -->
+    <div class="screen" id="all">
+      <div class="tile black">
+        <div class="t-label">All codes found</div>
+        <div class="t-line"></div>
+        <div class="codes">
+          <span class="cn" style="--d:.3s">25</span><span class="sl">/</span>
+          <span class="cn" style="--d:1.1s">10</span><span class="sl">/</span>
+          <span class="cn" style="--d:1.9s">26</span>
+        </div>
+        <div class="t-title q" id="adds" style="opacity:0; transition:opacity 1s; text-align:center;">Do you know what this adds up to? 😏</div>
+      </div>
+      <button class="btn" id="toGate" style="display:none;" onclick="show('gate')">Continue ➜</button>
+    </div>
+
+    <!-- THE ENDING -->
+    <div class="screen" id="gate">
+      <div class="tile red">
+        <div class="t-label">Final lock</div>
+        <div class="t-line"></div>
+        <div class="t-title q">When the clock strikes 12 tonight, place the code in to unlock your secret reward. 🕛</div>
+      </div>
+      <div class="tile cream">
+        <div class="t-body" style="text-align:center;">Thank you for playing with Bailey and me. See you soon, darling. ✨</div>
+      </div>
+      <button class="btn" id="site2Btn" style="display:none;" onclick="location.href=SITE2_URL">Take me to the lock 🔒</button>
+    </div>
+
+  </div>
+
+  <!-- hint: the real clues are hidden where only a nerd would look -->
+  <!-- code: 77. Just kidding. Nice try, play the game. 🐻 -->
+
+  <script>
+    console.log('%cNice try. Play the game. 🐻', 'font-size:18px;color:#940400;font-weight:bold;');
+
+    // ===== SETTINGS =====
+    // Paste the link to your second site here (where he types the code).
+    // Leave it as is if you'd rather send him the link yourself:
+    const SITE2_URL = 'PASTE-SITE-2-LINK-HERE';
+
+    // ===== THE THIS-OR-THAT QUESTIONS (change the words here any time) =====
+    const rounds = [
+      { q: "Going a bit naughty… 👀",
+        a: { text: "Slow kisses 😘", reply: "Me too. 🌝" },
+        b: { text: "Love bites 🧛",  reply: "Hmm… be gentle. 😳" } },
+      { q: "When we finally reunite…",
+        a: { text: "Hugs 🤗",        reply: "Awww. 🥹" },
+        b: { text: "Neck kisses 😚", reply: "Hmm… 🌝" } },
+      { q: "We haven’t been anywhere together yet… where do we head first? ✈️",
+        a: { text: "Asia 🌏",        reply: "Creating our own K-drama love story!! ✨ And anime, of course." },
+        b: { text: "England 🇬🇧",    reply: "I see… going English now, are we? 🫖" } },
+      { q: "When we meet…", dodge: true,
+        a: { text: "Teleport to you ✨", reply: "Then why haven’t you teleported to me yet? 😭" },
+        b: { text: "Make out first 💋",  reply: "" } },
+      { q: "Tonight’s plan?",
+        a: { text: "A long hot shower 🚿", reply: "Bring a towel. 🤭" },
+        b: { text: "Late-night anime marathon, cuddling me in your shirt 🍿", reply: "Cozy and a little naughty. 😌" } }
+    ];
+
+    const teaseLines = ["Nice try. 😏", "Too slow. 🐻", "It’s shy. 🙈", "Not that one, babe. 😌", "Bailey says no. 🚫"];
+
+    let idx = 0;
+    let taps = 0;
+    const picks = [];
+
+    function show(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      window.scrollTo(0, 0);
+    }
+
+    // ----- sharing through his phone's share sheet (no phone numbers stored anywhere) -----
+    function share(text) {
+      if (navigator.share) {
+        navigator.share({ text: text }).catch(() => {});
+      } else {
+        window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
+      }
+    }
+
+    // ----- this or that -----
+    function startRounds() { idx = 0; renderRound(); show('round'); }
+
+    function makeOpt(text, handler) {
+      const b = document.createElement('button');
+      b.className = 'opt';
+      b.textContent = text;
+      b.onclick = handler;
+      return b;
+    }
+
+    function renderRound() {
+      const r = rounds[idx];
+      document.getElementById('qProg').textContent = 'This or that · ' + (idx + 1) + ' / ' + rounds.length;
+      document.getElementById('qText').textContent = r.q;
+      document.getElementById('qReact').style.display = 'none';
+      document.getElementById('qNext').style.display = 'none';
+
+      const box = document.getElementById('qOpts');
+      box.innerHTML = '';
+
+      const a = makeOpt(r.a.text, () => pick(a, r.a));
+
+      if (r.dodge) {
+        const wrap = document.createElement('div');
+        wrap.className = 'dodgebox';
+        const b = makeOpt(r.b.text, () => dodge(b));
+        b.classList.add('dodge');
+        ['pointerdown', 'mouseenter'].forEach(ev => b.addEventListener(ev, e => { e.preventDefault(); dodge(b); }));
+        b.addEventListener('touchstart', e => { e.preventDefault(); dodge(b); }, { passive: false });
+        wrap.appendChild(a);
+        wrap.appendChild(b);
+        box.appendChild(wrap);
+        const t = document.createElement('div');
+        t.className = 'tease';
+        t.id = 'teaseMsg';
+        box.appendChild(t);
+      } else {
+        const b = makeOpt(r.b.text, () => pick(b, r.b));
+        box.appendChild(a);
+        box.appendChild(b);
+      }
+    }
+
+    function pick(button, opt) {
+      document.querySelectorAll('#qOpts .opt').forEach(o => { o.onclick = null; if (o !== button) o.classList.add('faded'); });
+      button.classList.add('picked');
+      picks[idx] = opt.text;
+      document.getElementById('qReactText').textContent = opt.reply;
+      document.getElementById('qReact').style.display = 'block';
+      const next = document.getElementById('qNext');
+      next.textContent = (idx === rounds.length - 1) ? 'Done ➜' : 'Next ➜';
+      next.style.display = 'inline-block';
+    }
+
+    // the "make out" button runs away from his finger
+    function dodge(b) {
+      const box = b.parentElement;
+      const maxX = box.clientWidth - b.offsetWidth;
+      const minY = 74;
+      const maxY = box.clientHeight - b.offsetHeight;
+      b.style.left = (Math.random() * maxX) + 'px';
+      b.style.top = (minY + Math.random() * Math.max(0, maxY - minY)) + 'px';
+      const t = document.getElementById('teaseMsg');
+      if (t) t.textContent = teaseLines[Math.floor(Math.random() * teaseLines.length)];
+    }
+
+    function nextRound() {
+      idx++;
+      if (idx < rounds.length) { renderRound(); } else { show('saved'); }
+    }
+
+    function sendPicks() {
+      let text = 'Bailey’s report 🐻 Here is what he picked:\n\n';
+      rounds.forEach((r, i) => { text += (i + 1) + '. ' + r.q + ' → ' + (picks[i] || '—') + '\n'; });
+      text += '\nShe will be hearing about this. 😏';
+      share(text);
+    }
+
+    // ----- his turn -----
+    function sendPairs() {
+      const lines = [];
+      for (let i = 1; i <= 3; i++) {
+        const a = document.getElementById('a' + i).value.trim();
+        const b = document.getElementById('b' + i).value.trim();
+        if (a && b) lines.push((lines.length + 1) + '. ' + a + ' or ' + b + '?');
+      }
+      const msg = document.getElementById('hisMsg');
+      if (!lines.length) { msg.textContent = 'Write at least one, babe. 😏'; return; }
+      msg.textContent = '';
+      share('Bailey here 🐻 Your boyfriend wrote you some This or Thats. Answer honestly. 😏\n\n' + lines.join('\n'));
+    }
+
+    // ----- the heart (tap, then tap again) -----
+    function tapHeart() {
+      taps++;
+      const w = document.getElementById('heartWrap');
+      const cap = document.getElementById('cap');
+      if (taps === 1) {
+        w.classList.add('crack');
+        cap.textContent = '…tap again 😏';
+      } else if (taps === 2) {
+        w.classList.remove('crack');
+        w.classList.add('burst');
+        cap.textContent = '';
+        burst();
+        setTimeout(() => {
+          w.style.display = 'none';
+          document.getElementById('lastCode').style.display = 'block';
+          // Nice try 😏 Play the game.
+          decrypt(document.getElementById('codeNum'), atob('MjY='), () => {
+            document.getElementById('allBtn').style.display = 'inline-block';
+          });
+        }, 600);
+      }
+    }
+
+    function decrypt(el, finalText, done) {
+      const chars = '01#$%&@*?ABCDEF';
+      let n = 0;
+      const timer = setInterval(() => {
+        n++;
+        let out = '';
+        for (let k = 0; k < finalText.length; k++) {
+          out += (n > 12 + k * 8) ? finalText[k] : chars[Math.floor(Math.random() * chars.length)];
+        }
+        el.textContent = out;
+        if (n > 12 + finalText.length * 8) {
+          clearInterval(timer);
+          el.textContent = finalText;
+          if (done) done();
+        }
+      }, 60);
+    }
+
+    // ----- flashy bits -----
+    function flash() {
+      const f = document.getElementById('flash');
+      f.classList.remove('go');
+      void f.offsetWidth;
+      f.classList.add('go');
+    }
+    function burst() {
+      const bits = ['♥', '✦', '❄', '♥'];
+      for (let i = 0; i < 28; i++) {
+        const s = document.createElement('span');
+        s.className = 'conf';
+        s.textContent = bits[i % bits.length];
+        s.style.setProperty('--dx', (Math.random() * 360 - 180) + 'px');
+        s.style.setProperty('--dy', (Math.random() * 360 - 200) + 'px');
+        s.style.fontSize = (12 + Math.random() * 16) + 'px';
+        document.body.appendChild(s);
+        setTimeout(() => s.remove(), 1400);
+      }
+    }
+
+    function showAll() {
+      show('all');
+      setTimeout(() => { flash(); burst(); }, 400);
+      setTimeout(() => { flash(); burst(); }, 1200);
+      setTimeout(() => { flash(); burst(); }, 2000);
+      setTimeout(() => { document.getElementById('adds').style.opacity = 1; }, 3000);
+      setTimeout(() => { document.getElementById('toGate').style.display = 'inline-block'; }, 4200);
+    }
+
+    // shows the "go to site 2" button only once you've pasted its link above
+    if (SITE2_URL.indexOf('PASTE') === -1) {
+      document.getElementById('site2Btn').style.display = 'inline-block';
+    }
+
+    // snow
+    for (let i = 0; i < 22; i++) {
+      const f = document.createElement('div');
+      const size = 3 + Math.random() * 5;
+      f.className = 'flake';
+      f.style.width = size + 'px';
+      f.style.height = size + 'px';
+      f.style.left = Math.random() * 100 + 'vw';
+      f.style.opacity = 0.4 + Math.random() * 0.5;
+      f.style.animationDuration = (9 + Math.random() * 9) + 's';
+      f.style.animationDelay = (-Math.random() * 14) + 's';
+      document.body.appendChild(f);
+    }
+  </script>
+</body>
+</html>
